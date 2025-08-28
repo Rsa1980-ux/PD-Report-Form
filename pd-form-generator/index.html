@@ -6,10 +6,11 @@
     <title>PD Report Form - Ratnadeep Sethi & Associates</title>
     <link rel="stylesheet" href="style.css">
     <!-- Word document generation libraries -->
-    <script src="https://unpkg.com/docx@8.5.0/build/index.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="libs/docx.umd.js"></script>
+    <script src="libs/FileSaver.min.js"></script>
 </head>
 <body>
+    <div id="docx-warning" style="display:none;color:red;text-align:center;font-weight:bold;margin:20px;">Document generation library (docx) failed to load. Please check your internet connection or contact support.</div>
     <div class="form-container">
         <div class="form-header">
             <h1>Personal Discussion (PD) Report Form</h1>

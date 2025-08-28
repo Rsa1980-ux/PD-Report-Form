@@ -1,4 +1,5 @@
 // PD Report Form JavaScript with Word Document Generation
+const docx = window.docx;
 class PDReportForm {
     constructor() {
         this.form = document.getElementById('pdForm');
@@ -654,6 +655,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // Check if required libraries are loaded
     if (typeof docx === 'undefined') {
         console.warn('docx library not loaded');
+        var warning = document.getElementById('docx-warning');
+        if (warning) warning.style.display = 'block';
     }
     if (typeof saveAs === 'undefined') {
         console.warn('FileSaver library not loaded');

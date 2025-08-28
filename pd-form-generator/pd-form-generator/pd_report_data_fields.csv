@@ -1,0 +1,98 @@
+Section,Field Name
+Basic Information,PD Report Date
+Basic Information,Applicant Name
+Basic Information,Visit Time
+Applicant Profile,Applicant Age
+Applicant Profile,Applicant Education
+Applicant Profile,Educational Institution
+Applicant Profile,Business Experience Years
+Applicant Profile,Total Family Members
+Applicant Profile,Family Member 1 (Relation & Occupation)
+Applicant Profile,Family Member 2 (Relation & Occupation)
+Co-applicant Details,Co-applicant Name
+Co-applicant Details,Co-applicant Age
+Co-applicant Details,Co-applicant Education & Occupation
+Firm Details,Firm Name
+Firm Details,Firm Type
+Partnership/Pvt Ltd Details,Director/Partner Name 1
+Partnership/Pvt Ltd Details,Director/Partner Shareholding Pattern 1
+Business Details,Business Location Address
+Business Details,Business Premises Type (Owned/Leased)
+Business Details,Business Area (sq. ft.)
+Business Details,Monthly Rent Amount
+Business Details,Business Operating Since (Years)
+Business Details,Business Operating Hours
+Business Details,Weekly Off Days
+Business Details,Nature of Business/Services
+Business Details,Business Type (Self-started/Parental)
+Business Details,Annual Turnover Amount
+Business Details,Net Profit Margin Percentage
+Income Details,Any Other Profession/Income Source
+Income Details,Agricultural Income Details
+Business Products & Services,Main Business Products/Services Description
+Customer Details,Customer Base Type (Fixed/Variable)
+Customer Details,Transaction Mode with Customers (Cash/Credit)
+Customer Details,Major Customer 1 Name
+Customer Details,Major Customer 2 Name
+Customer Details,Major Customer 3 Name
+Supplier Details,Supplier Base Type (Fixed/Variable)
+Supplier Details,Transaction Mode with Suppliers (Cash/Credit)
+Supplier Details,Major Supplier 1 Name
+Supplier Details,Major Supplier 2 Name
+Supplier Details,Major Supplier 3 Name
+Employee Details,Number of Fixed Employees
+Employee Details,Monthly Salary to Employees
+Financial Details,Annual Sales Amount
+Financial Details,Profit Margin Details
+Business Activity Observations,Business Name Board Visibility
+Business Activity Observations,Business Activity Level at Visit
+Business Activity Observations,Business Location Type
+Business Activity Observations,Interior Condition of Premises
+Business Activity Observations,Exterior Condition of Premises
+Business Activity Observations,Information Provided at Correct Address
+TPC Check,TPC Check Results
+Location Details,Surrounding Area Description
+Property to be Mortgaged,Mortgaged Property Address
+Property to be Mortgaged,Mortgaged Property Area (sq. ft.)
+Property to be Mortgaged,Mortgaged Property Market Value
+Other Assets,Number of Two Wheelers
+Other Assets,Number of Four Wheelers
+Other Assets,Other Investments
+Other Assets,Other Properties
+Residence Details,Residence Address
+Residence Details,Residence Area (sq. ft.)
+Residence Details,Residence Market Value
+Office Details,Office Address
+Office Details,Office Area (sq. ft.)
+Office Details,Office Operating Since (Years)
+Existing Loan Details,Existing Loan Bank 1
+Existing Loan Details,Existing Loan Type 1
+Existing Loan Details,Existing Loan Amount 1
+Existing Loan Details,Existing EMI/Interest 1
+Existing Loan Details,Existing Outstanding 1
+Current Loan Requirement,Required Loan Amount
+Current Loan Requirement,Loan Purpose
+Current Loan Requirement,Property for Loan Address
+Current Loan Requirement,Property for Loan Market Value
+Banking Details,Savings Account Bank
+Banking Details,Current Account Bank
+Banking Details,Other Banking Relationships
+Document Verification,PAN Card Number
+Document Verification,PAN Card DOB
+Document Verification,Aadhar Card Number
+Document Verification,Gumasta License Status
+Document Verification,Bank Statements Provided
+Document Verification,ITR Documents Provided
+Interviewer Comments,Business Setup Quality
+Interviewer Comments,Business Experience Assessment
+Interviewer Comments,Employees Seen During Visit
+Interviewer Comments,Service Bills/Register Verification
+Interviewer Comments,Document Completeness
+Interviewer Comments,Business Stability Assessment
+Interviewer Comments,Income Verification Status
+Interviewer Comments,Overall Business Assessment
+Interviewer Comments,Credit Recommendation Comments
+Interviewer Comments,Any Red Flags or Concerns
+Final Assessment,PD Status (Positive/Negative)
+Interviewer Details,Interviewer Name
+Interviewer Details,Interview Date and Time

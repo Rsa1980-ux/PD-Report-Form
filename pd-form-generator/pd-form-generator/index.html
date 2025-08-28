@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PD Report Form - Ratnadeep Sethi & Associates</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Word document generation libraries -->
+    <script src="libs/docx.umd.js"></script>
+    <script src="libs/FileSaver.min.js"></script>
+</head>
+<body>
+    <div id="docx-warning" style="display:none;color:red;text-align:center;font-weight:bold;margin:20px;">Document generation library (docx) failed to load. Please check your internet connection or contact support.</div>
+    <div class="form-container">
+        <div class="form-header">
+            <h1>Personal Discussion (PD) Report Form</h1>
+            <p class="form-subtitle">Ratnadeep Sethi & Associates</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text" id="progressText">0% Complete</p>
+        </div>
+
+        <form id="pdForm" class="pd-form">
+            <!-- Section 1: Basic Information -->
+            <div class="form-section" data-section="1">
+                <h2 class="section-title">Basic Information</h2>
+                <div class="form-group">
+                    <label class="form-label" for="pd_date">PD Report Date *</label>
+                    <input type="date" class="form-control" id="pd_date" name="pd_date" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="applicant_name">Applicant Name *</label>
+                    <input type="text" class="form-control" id="applicant_name" name="applicant_name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="visit_time">Visit Time *</label>
+                    <input type="time" class="form-control" id="visit_time" name="visit_time" required>
+                </div>
+            </div>
+
+            <!-- Section 2: Applicant Profile -->
+            <div class="form-section" data-section="2">
+                <h2 class="section-title">Applicant Profile</h2>
+                <div class="form-group">
+                    <label class="form-label" for="applicant_age">Applicant Age *</label>
+                    <input type="number" class="form-control" id="applicant_age" name="applicant_age" required min="18" max="100">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="applicant_education">Applicant Education *</label>
+                    <input type="text" class="form-control" id="applicant_education" name="applicant_education" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="educational_institution">Educational Institution</label>
+                    <input type="text" class="form-control" id="educational_institution" name="educational_institution">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="business_experience">Business Experience in Years *</label>
+                    <input type="number" class="form-control" id="business_experience" name="business_experience" required min="0" max="50">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="total_family_members">Total Family Members</label>
+                    <input type="number" class="form-control" id="total_family_members" name="total_family_members" min="1" max="20">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="family_member_1">Family Member 1 (Relation & Occupation)</label>
+                    <input type="text" class="form-control" id="family_member_1" name="family_member_1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="family_member_2">Family Member 2 (Relation & Occupation)</label>
+                    <input type="text" class="form-control" id="family_member_2" name="family_member_2">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="family_member_3">Family Member 3 (Relation & Occupation)</label>
+                    <input type="text" class="form-control" id="family_member_3" name="family_member_3">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="family_member_4">Family Member 4 (Relation & Occupation)</label>
+                    <input type="text" class="form-control" id="family_member_4" name="family_member_4">
+                </div>
+            </div>
+
+            <!-- Section 3: Co-applicant Details -->
+            <div class="form-section" data-section="3">
+                <h2 class="section-title">Co-applicant Details</h2>
+                <div class="form-group">
+                    <label class="form-label" for="co_applicant_name">Co-applicant Name</label>
+                    <input type="text" class="form-control" id="co_applicant_name" name="co_applicant_name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="co_applicant_age">Co-applicant Age</label>
+                    <input type="number" class="form-control" id="co_applicant_age" name="co_applicant_age" min="18" max="100">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="co_applicant_education">Co-applicant Education & Occupation</label>
+                    <input type="text" class="form-control" id="co_applicant_education" name="co_applicant_education">
+                </div>
+            </div>
+
+            <!-- Section 4: Firm Details -->
+            <div class="form-section" data-section="4">
+                <h2 class="section-title">Firm Details</h2>
+                <div class="form-group">
+                    <label class="form-label" for="firm_name">Firm Name *</label>
+                    <input type="text" class="form-control" id="firm_name" name="firm_name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="firm_type">Firm Type *</label>
+                    <select class="form-control" id="firm_type" name="firm_type" required>
+                        <option value="">Select Firm Type</option>
+                        <option value="Proprietorship">Proprietorship</option>
+                        <option value="Partnership">Partnership</option>
+                        <option value="Pvt. Ltd.">Pvt. Ltd.</option>
+                    </select>
+                </div>
+                <div class="form-group conditional-field" id="director_fields" style="display: none;">
+                    <label class="form-label" for="director_1_name">Director/Partner Name 1</label>
+                    <input type="text" class="form-control" id="director_1_name" name="director_1_name">
+                </div>
+                <div class="form-group conditional-field" id="shareholding_1_field" style="display: none;">
+                    <label class="form-label" for="director_1_shareholding">Director/Partner Shareholding % 1</label>
+                    <input type="number" class="form-control" id="director_1_shareholding" name="director_1_shareholding" min="0" max="100">
+                </div>
+                <div class="form-group conditional-field" id="director_2_fields" style="display: none;">
+                    <label class="form-label" for="director_2_name">Director/Partner Name 2</label>
+                    <input type="text" class="form-control" id="director_2_name" name="director_2_name">
+                </div>
+                <div class="form-group conditional-field" id="shareholding_2_field" style="display: none;">
+                    <label class="form-label" for="director_2_shareholding">Director/Partner Shareholding % 2</label>
+                    <input type="number" class="form-control" id="director_2_shareholding" name="director_2_shareholding" min="0" max="100">
+                </div>
+            </div>
+
+            <!-- Section 5: Business Details -->
+            <div class="form-section" data-section="5">
+                <h2 class="section-title">Business Details</h2>
+                <div class="form-group">
+                    <label class="form-label" for="business_address">Business Location Address *</label>
+                    <textarea class="form-control" id="business_address" name="business_address" required rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="premises_type">Business Premises Type *</label>
+                    <select class="form-control" id="premises_type" name="premises_type" required>
+                        <option value="">Select Premises Type</option>
+                        <option value="Owned">Owned</option>
+                        <option value="Leased">Leased</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="business_area">Business Area in sq. ft. *</label>
+                    <input type="number" class="form-control" id="business_area" name="business_area" required min="1">
+                </div>
+                <div class="form-group conditional-field" id="rent_field" style="display: none;">
+                    <label class="form-label" for="monthly_rent">Monthly Rent Amount in Rs.</label>
+                    <input type="number" class="form-control" id="monthly_rent" name="monthly_rent" min="0">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="operating_since">Business Operating Since (Years) *</label>
+                    <input type="number" class="form-control" id="operating_since" name="operating_since" required min="0" max="50">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="operating_hours">Business Operating Hours *</label>
+                    <input type="text" class="form-control" id="operating_hours" name="operating_hours" required placeholder="e.g. 9:00 AM to 6:00 PM">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="weekly_off">Weekly Off Days</label>
+                    <input type="text" class="form-control" id="weekly_off" name="weekly_off" placeholder="e.g. Sunday">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="nature_of_business">Nature of Business/Services *</label>
+                    <textarea class="form-control" id="nature_of_business" name="nature_of_business" required rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="business_type">Business Type</label>
+                    <select class="form-control" id="business_type" name="business_type">
+                        <option value="">Select Business Type</option>
+                        <option value="Self-started">Self-started</option>
+                        <option value="Parental business">Parental business</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="annual_turnover">Annual Turnover in Rs. Lacs *</label>
+                    <input type="number" class="form-control" id="annual_turnover" name="annual_turnover" required min="0" step="0.1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="net_profit_margin">Net Profit Margin % *</label>
+                    <input type="number" class="form-control" id="net_profit_margin" name="net_profit_margin" required min="0" max="100" step="0.1">
+                </div>
+            </div>
+
+            <!-- Section 6: Income Details -->
+            <div class="form-section" data-section="6">
+                <h2 class="section-title">Income Details</h2>
+                <div class="form-group">
+                    <label class="form-label" for="other_income">Any Other Profession/Income Source</label>
+                    <input type="text" class="form-control" id="other_income" name="other_income" placeholder="None if no other income">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="agricultural_income">Agricultural Income Details</label>
+                    <input type="text" class="form-control" id="agricultural_income" name="agricultural_income" placeholder="None if no agricultural income">
+                </div>
+            </div>
+
+            <!-- Section 7: Business Products & Services -->
+            <div class="form-section" data-section="7">
+                <h2 class="section-title">Business Products & Services</h2>
+                <div class="form-group">
+                    <label class="form-label" for="main_products">Main Business Products/Services Description *</label>
+                    <textarea class="form-control" id="main_products" name="main_products" required rows="4"></textarea>
+                </div>
+            </div>
+
+            <!-- Section 8: Customer Details -->
+            <div class="form-section" data-section="8">
+                <h2 class="section-title">Customer Details</h2>
+                <div class="form-group">
+                    <label class="form-label" for="customer_base_type">Customer Base Type</label>
+                    <select class="form-control" id="customer_base_type" name="customer_base_type">
+                        <option value="">Select Customer Base</option>
+                        <option value="Fixed customers">Fixed customers</option>
+                        <option value="Variable customers">Variable customers</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="customer_transaction_mode">Transaction Mode with Customers</label>
+                    <select class="form-control" id="customer_transaction_mode" name="customer_transaction_mode">
+                        <option value="">Select Transaction Mode</option>
+                        <option value="100% Cash">100% Cash</option>
+                        <option value="Credit">Credit</option>
+                        <option value="Mixed">Mixed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="major_customer_1">Major Customer 1 Name</label>
+                    <input type="text" class="form-control" id="major_customer_1" name="major_customer_1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="major_customer_2">Major Customer 2 Name</label>
+                    <input type="text" class="form-control" id="major_customer_2" name="major_customer_2">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="major_customer_3">Major Customer 3 Name</label>
+                    <input type="text" class="form-control" id="major_customer_3" name="major_customer_3">
+                </div>
+            </div>
+
+            <!-- Section 9: Supplier Details -->
+            <div class="form-section" data-section="9">
+                <h2 class="section-title">Supplier Details</h2>
+                <div class="form-group">
+                    <label class="form-label" for="supplier_base_type">Supplier Base Type</label>
+                    <select class="form-control" id="supplier_base_type" name="supplier_base_type">
+                        <option value="">Select Supplier Base</option>
+                        <option value="Fixed suppliers">Fixed suppliers</option>
+                        <option value="Variable suppliers">Variable suppliers</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="supplier_transaction_mode">Transaction Mode with Suppliers</label>
+                    <select class="form-control" id="supplier_transaction_mode" name="supplier_transaction_mode">
+                        <option value="">Select Transaction Mode</option>
+                        <option value="100% Cash">100% Cash</option>
+                        <option value="Credit">Credit</option>
+                        <option value="Mixed">Mixed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="major_supplier_1">Major Supplier 1 Name</label>
+                    <input type="text" class="form-control" id="major_supplier_1" name="major_supplier_1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="major_supplier_2">Major Supplier 2 Name</label>
+                    <input type="text" class="form-control" id="major_supplier_2" name="major_supplier_2">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="major_supplier_3">Major Supplier 3 Name</label>
+                    <input type="text" class="form-control" id="major_supplier_3" name="major_supplier_3">
+                </div>
+            </div>
+
+            <!-- Section 10: Employee Details -->
+            <div class="form-section" data-section="10">
+                <h2 class="section-title">Employee Details</h2>
+                <div class="form-group">
+                    <label class="form-label" for="fixed_employees">Number of Fixed Employees</label>
+                    <input type="number" class="form-control" id="fixed_employees" name="fixed_employees" min="0">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="monthly_salary">Monthly Salary to Employees in Rs.</label>
+                    <input type="number" class="form-control" id="monthly_salary" name="monthly_salary" min="0">
+                </div>
+            </div>
+
+            <!-- Section 11: Financial Details -->
+            <div class="form-section" data-section="11">
+                <h2 class="section-title">Financial Details</h2>
+                <div class="form-group">
+                    <label class="form-label" for="annual_sales">Annual Sales Amount in Rs. Lacs *</label>
+                    <input type="number" class="form-control" id="annual_sales" name="annual_sales" required min="0" step="0.1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="profit_margin_details">Profit Margin Details</label>
+                    <input type="text" class="form-control" id="profit_margin_details" name="profit_margin_details">
+                </div>
+            </div>
+
+            <!-- Section 12: Business Activity Observations -->
+            <div class="form-section" data-section="12">
+                <h2 class="section-title">Business Activity Observations</h2>
+                <div class="form-group">
+                    <label class="form-label" for="name_board_visibility">Business Name Board Visibility *</label>
+                    <select class="form-control" id="name_board_visibility" name="name_board_visibility" required>
+                        <option value="">Select Option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="activity_level">Business Activity Level at Visit *</label>
+                    <select class="form-control" id="activity_level" name="activity_level" required>
+                        <option value="">Select Activity Level</option>
+                        <option value="Good">Good</option>
+                        <option value="Average">Average</option>
+                        <option value="Poor">Poor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="location_type">Business Location Type *</label>
+                    <select class="form-control" id="location_type" name="location_type" required>
+                        <option value="">Select Location Type</option>
+                        <option value="Commercial">Commercial</option>
+                        <option value="Residential">Residential</option>
+                        <option value="Mixed">Mixed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="interior_condition">Interior Condition of Premises *</label>
+                    <select class="form-control" id="interior_condition" name="interior_condition" required>
+                        <option value="">Select Condition</option>
+                        <option value="Good">Good</option>
+                        <option value="Average">Average</option>
+                        <option value="Poor">Poor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="exterior_condition">Exterior Condition of Premises *</label>
+                    <select class="form-control" id="exterior_condition" name="exterior_condition" required>
+                        <option value="">Select Condition</option>
+                        <option value="Good">Good</option>
+                        <option value="Average">Average</option>
+                        <option value="Poor">Poor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="correct_address">Information Provided at Correct Address *</label>
+                    <select class="form-control" id="correct_address" name="correct_address" required>
+                        <option value="">Select Option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Section 13: TPC Check -->
+            <div class="form-section" data-section="13">
+                <h2 class="section-title">TPC Check</h2>
+                <div class="form-group">
+                    <label class="form-label" for="tpc_check">TPC Check Results *</label>
+                    <select class="form-control" id="tpc_check" name="tpc_check" required>
+                        <option value="">Select TPC Result</option>
+                        <option value="Positive response about applicant and business">Positive response about applicant and business</option>
+                        <option value="Negative response">Negative response</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Section 14: Location Details -->
+            <div class="form-section" data-section="14">
+                <h2 class="section-title">Location Details</h2>
+                <div class="form-group">
+                    <label class="form-label" for="surrounding_area">Surrounding Area Description *</label>
+                    <textarea class="form-control" id="surrounding_area" name="surrounding_area" required rows="4"></textarea>
+                </div>
+            </div>
+
+            <!-- Section 15: Property to be Mortgaged -->
+            <div class="form-section" data-section="15">
+                <h2 class="section-title">Property to be Mortgaged</h2>
+                <div class="form-group">
+                    <label class="form-label" for="mortgaged_property_address">Mortgaged Property Address</label>
+                    <textarea class="form-control" id="mortgaged_property_address" name="mortgaged_property_address" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="mortgaged_property_area">Mortgaged Property Area in sq. ft.</label>
+                    <input type="number" class="form-control" id="mortgaged_property_area" name="mortgaged_property_area" min="0">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="mortgaged_property_value">Mortgaged Property Market Value in Rs. Lacs</label>
+                    <input type="number" class="form-control" id="mortgaged_property_value" name="mortgaged_property_value" min="0" step="0.1">
+                </div>
+            </div>
+
+            <!-- Section 16: Other Assets -->
+            <div class="form-section" data-section="16">
+                <h2 class="section-title">Other Assets</h2>
+                <div class="form-group">
+                    <label class="form-label" for="two_wheelers">Number of Two Wheelers</label>
+                    <input type="number" class="form-control" id="two_wheelers" name="two_wheelers" min="0" max="20">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="four_wheelers">Number of Four Wheelers</label>
+                    <input type="number" class="form-control" id="four_wheelers" name="four_wheelers" min="0" max="20">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="other_investments">Other Investments</label>
+                    <input type="text" class="form-control" id="other_investments" name="other_investments">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="other_properties">Other Properties</label>
+                    <input type="text" class="form-control" id="other_properties" name="other_properties">
+                </div>
+            </div>
+
+            <!-- Section 17: Residence Details -->
+            <div class="form-section" data-section="17">
+                <h2 class="section-title">Residence Details</h2>
+                <div class="form-group">
+                    <label class="form-label" for="residence_address">Residence Address *</label>
+                    <textarea class="form-control" id="residence_address" name="residence_address" required rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="residence_area">Residence Area in sq. ft. *</label>
+                    <input type="number" class="form-control" id="residence_area" name="residence_area" required min="1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="residence_value">Residence Market Value in Rs. Lacs *</label>
+                    <input type="number" class="form-control" id="residence_value" name="residence_value" required min="0" step="0.1">
+                </div>
+            </div>
+
+            <!-- Section 18: Office Details -->
+            <div class="form-section" data-section="18">
+                <h2 class="section-title">Office Details</h2>
+                <div class="form-group">
+                    <label class="form-label" for="office_address">Office Address *</label>
+                    <textarea class="form-control" id="office_address" name="office_address" required rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="office_area">Office Area in sq. ft. *</label>
+                    <input type="number" class="form-control" id="office_area" name="office_area" required min="1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="office_operating_since">Office Operating Since (Years) *</label>
+                    <input type="number" class="form-control" id="office_operating_since" name="office_operating_since" required min="0" max="50">
+                </div>
+            </div>
+
+            <!-- Section 19: Existing Loan Details -->
+            <div class="form-section" data-section="19">
+                <h2 class="section-title">Existing Loan Details</h2>
+                <div id="loan_container">
+                    <!-- Dynamic loan entries will be added here -->
+                </div>
+                <button type="button" class="btn btn--secondary" id="add_loan_btn">Add Another Loan</button>
+            </div>
+
+            <!-- Section 20: Current Loan Requirement -->
+            <div class="form-section" data-section="20">
+                <h2 class="section-title">Current Loan Requirement</h2>
+                <div class="form-group">
+                    <label class="form-label" for="required_loan_amount">Required Loan Amount in Rs. Lacs *</label>
+                    <input type="number" class="form-control" id="required_loan_amount" name="required_loan_amount" required min="0" step="0.1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="loan_purpose">Loan Purpose *</label>
+                    <input type="text" class="form-control" id="loan_purpose" name="loan_purpose" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="property_for_loan_address">Property for Loan Address</label>
+                    <textarea class="form-control" id="property_for_loan_address" name="property_for_loan_address" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="property_for_loan_value">Property for Loan Market Value in Rs. Lacs</label>
+                    <input type="number" class="form-control" id="property_for_loan_value" name="property_for_loan_value" min="0" step="0.1">
+                </div>
+            </div>
+
+            <!-- Section 21: Banking Details -->
+            <div class="form-section" data-section="21">
+                <h2 class="section-title">Banking Details</h2>
+                <div class="form-group">
+                    <label class="form-label" for="savings_account_bank">Savings Account Bank</label>
+                    <input type="text" class="form-control" id="savings_account_bank" name="savings_account_bank">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="current_account_bank">Current Account Bank</label>
+                    <input type="text" class="form-control" id="current_account_bank" name="current_account_bank">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="other_banking_relationships">Other Banking Relationships</label>
+                    <input type="text" class="form-control" id="other_banking_relationships" name="other_banking_relationships">
+                </div>
+            </div>
+
+            <!-- Section 22: Document Verification -->
+            <div class="form-section" data-section="22">
+                <h2 class="section-title">Document Verification</h2>
+                <div class="form-group">
+                    <label class="form-label" for="pan_card_number">PAN Card Number</label>
+                    <input type="text" class="form-control" id="pan_card_number" name="pan_card_number" pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="pan_card_dob">PAN Card DOB</label>
+                    <input type="date" class="form-control" id="pan_card_dob" name="pan_card_dob">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="aadhar_card_number">Aadhar Card Number</label>
+                    <input type="text" class="form-control" id="aadhar_card_number" name="aadhar_card_number" pattern="[0-9]{12}">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="gumasta_license">Gumasta License Status</label>
+                    <select class="form-control" id="gumasta_license" name="gumasta_license">
+                        <option value="">Select Status</option>
+                        <option value="Available">Available</option>
+                        <option value="Not Available">Not Available</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="bank_statements">Bank Statements Provided</label>
+                    <select class="form-control" id="bank_statements" name="bank_statements">
+                        <option value="">Select Option</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="itr_documents">ITR Documents Provided</label>
+                    <input type="text" class="form-control" id="itr_documents" name="itr_documents" placeholder="Specify years if yes, or write 'No'">
+                </div>
+            </div>
+
+            <!-- Section 23: Interviewer Comments & Observations -->
+            <div class="form-section" data-section="23">
+                <h2 class="section-title">Interviewer Comments & Observations</h2>
+                <div class="form-group">
+                    <label class="form-label" for="business_setup_quality">Business Setup Quality *</label>
+                    <select class="form-control" id="business_setup_quality" name="business_setup_quality" required>
+                        <option value="">Select Quality</option>
+                        <option value="Good">Good</option>
+                        <option value="Average">Average</option>
+                        <option value="Poor">Poor</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="business_experience_assessment">Business Experience Assessment</label>
+                    <textarea class="form-control" id="business_experience_assessment" name="business_experience_assessment" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="employees_seen">Employees Seen During Visit</label>
+                    <input type="number" class="form-control" id="employees_seen" name="employees_seen" min="0">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="service_bills_verification">Service Bills/Register Verification</label>
+                    <select class="form-control" id="service_bills_verification" name="service_bills_verification">
+                        <option value="">Select Status</option>
+                        <option value="Available">Available</option>
+                        <option value="Not Available">Not Available</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="document_completeness">Document Completeness</label>
+                    <input type="text" class="form-control" id="document_completeness" name="document_completeness">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="business_stability_assessment">Business Stability Assessment</label>
+                    <textarea class="form-control" id="business_stability_assessment" name="business_stability_assessment" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="income_verification_status">Income Verification Status</label>
+                    <textarea class="form-control" id="income_verification_status" name="income_verification_status" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="overall_business_assessment">Overall Business Assessment *</label>
+                    <textarea class="form-control" id="overall_business_assessment" name="overall_business_assessment" required rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="credit_recommendation_comments">Credit Recommendation Comments *</label>
+                    <textarea class="form-control" id="credit_recommendation_comments" name="credit_recommendation_comments" required rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="red_flags_concerns">Any Red Flags or Concerns</label>
+                    <textarea class="form-control" id="red_flags_concerns" name="red_flags_concerns" rows="3"></textarea>
+                </div>
+            </div>
+
+            <!-- Section 24: Final Assessment -->
+            <div class="form-section" data-section="24">
+                <h2 class="section-title">Final Assessment</h2>
+                <div class="form-group">
+                    <label class="form-label" for="pd_status">PD Status *</label>
+                    <select class="form-control" id="pd_status" name="pd_status" required>
+                        <option value="">Select Status</option>
+                        <option value="Positive">Positive</option>
+                        <option value="Negative">Negative</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Section 25: Interviewer Details -->
+            <div class="form-section" data-section="25">
+                <h2 class="section-title">Interviewer Details</h2>
+                <div class="form-group">
+                    <label class="form-label" for="interviewer_name">Interviewer Name *</label>
+                    <input type="text" class="form-control" id="interviewer_name" name="interviewer_name" required value="Mr. Ratnadeep Singh Sethi">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="interview_datetime">Interview Date and Time *</label>
+                    <input type="datetime-local" class="form-control" id="interview_datetime" name="interview_datetime" required>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn--primary btn--lg" id="submit_btn">Generate Word Document</button>
+            </div>
+        </form>
+
+        <!-- Success Modal -->
+        <div class="modal hidden" id="success_modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>PD Report Generated Successfully!</h3>
+                </div>
+                <div class="modal-body">
+                    <p>Your PD Report Word document has been generated and downloaded. You can now send this document as needed.</p>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn--primary" id="new_form_btn">Start New Form</button>
+                        <button type="button" class="btn btn--outline" id="close_modal_btn">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
